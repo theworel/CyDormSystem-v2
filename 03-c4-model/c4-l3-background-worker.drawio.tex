@@ -1,0 +1,79 @@
+% C4 Level 3 - Component diagram: Background Worker
+% Reverse-engineered from the original draw.io export (see *_orig.png).
+% Coordinates are draw.io pixels (1px = 1pt), y grows downwards.
+\documentclass[tikz,border=10pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage[scaled]{helvet}
+\renewcommand\familydefault{\sfdefault}
+\hyphenpenalty=10000 \exhyphenpenalty=10000
+\usetikzlibrary{arrows.meta}
+\newcommand\fs[1]{\fontsize{#1}{\fpeval{1.2*#1}}\selectfont}
+\definecolor{c0E7DAD}{HTML}{0E7DAD}
+\definecolor{c2086C9}{HTML}{2086C9}
+\definecolor{c23A2D9}{HTML}{23A2D9}
+\definecolor{c333333}{HTML}{333333}
+\definecolor{c404040}{HTML}{404040}
+\definecolor{c63BEF2}{HTML}{63BEF2}
+\definecolor{c666666}{HTML}{666666}
+\definecolor{c736782}{HTML}{736782}
+\definecolor{c828282}{HTML}{828282}
+\definecolor{c8C8496}{HTML}{8C8496}
+\definecolor{cCCCCCC}{HTML}{CCCCCC}
+\definecolor{cE6E6E6}{HTML}{E6E6E6}
+\begin{document}
+\begin{tikzpicture}[x=1pt, y=-1pt, line join=round]
+  \path[draw=c736782, fill=c8C8496, rounded corners=12pt] (350,450) rectangle (590,570);
+  \node[anchor=center, align=center, inner sep=0pt, text=white, text width=242pt] at (470,510) {\fs{16}{\fs{16}\bfseries Mail Provider}\par\fs{11}{\fs{11} [Software System]}\par\fs{11}\strut\par\fs{11}{\fs{11}\color{cCCCCCC} Sends invoices with PDF attachments, payment reminders and system notifications to residents}\par};
+  \path[draw=c736782, fill=c8C8496, rounded corners=12pt] (550,1710) rectangle (790,1830);
+  \node[anchor=center, align=center, inner sep=0pt, text=white, text width=242pt] at (670,1770) {\fs{16}{\fs{16}\bfseries Payment Provider}\par\fs{11}{\fs{11} [Software System]}\par\fs{11}\strut\par\fs{11}{\fs{11}\color{cCCCCCC} Processes rent payments and balance top-ups, and confirms completed payments back to CyDorm.}\par};
+  \path[draw=c0E7DAD, fill=c23A2D9] (80,1735) -- (80,1825) arc[start angle=180, end angle=360, x radius=120, y radius=-15] -- (320,1735) arc[start angle=0, end angle=180, x radius=120, y radius=-15] -- cycle;
+  \path[draw=c0E7DAD, fill=none] (80,1735) arc[start angle=180, end angle=360, x radius=120, y radius=-15];
+  \node[anchor=center, align=center, inner sep=0pt, text=white, text width=242pt] at (200,1791.2) {\fs{16}{\fs{16}\bfseries Database}\par\fs{12}{\fs{12} [Container: ]}\par\fs{12}\strut\par\fs{11}{\fs{11}\color{cE6E6E6} Stores residents, rooms, bookings, balances, invoices, complaints and requests.}\par};
+  \draw[draw=c828282, {}-{Triangle[length=10pt,width=8pt]}, rounded corners=28pt] (501.5,681.7) -- (501.5,624.8) -- (419.4,624.8) -- (419.4,568);
+  \node[anchor=center, align=center, inner sep=1pt, text=c404040, fill=white] at (441.4,628.8) {{\fs{10}\bfseries Sends invoices and reminders}\\{\fs{10} [SMTP]}};
+  \draw[draw=c828282, {}-{Triangle[length=10pt,width=8pt]}] (610,1500) -- (610,1710);
+  \node[anchor=center, align=center, inner sep=1pt, text=c404040, fill=white] at (610,1605) {{\fs{10}\bfseries Creates payment links for invoices}\\{\fs{10} [HTTPS]}};
+  \path[draw=c666666, fill=none, dash pattern=on 8pt off 4pt, rounded corners=10pt] (-150,650) rectangle (810,1700);
+  \node[anchor=south west, align=left, inner sep=0pt, text=c333333, text width=946pt] at (-140,1690) {\fs{16}{\fs{16}\bfseries Background Worker}\par\fs{11}{\fs{11} [Container]}\par};
+  \path[draw=c2086C9, fill=c63BEF2, rounded corners=7.2pt] (-50,870) rectangle (190,990);
+  \node[anchor=center, align=center, inner sep=0pt, text=white, text width=242pt] at (70,930) {\fs{16}{\fs{16}\bfseries Job Scheduler}\par\fs{11}{\fs{11} [Component: Cron scheduler]}\par\fs{11}\strut\par\fs{11}{\fs{11} Reads the billing configuration (invoice date, due window) and triggers the jobs at the right time; monitors job health and logs failures.}\par};
+  \path[draw=c2086C9, fill=c63BEF2, rounded corners=7.2pt] (90,1190) rectangle (330,1310);
+  \node[anchor=center, align=center, inner sep=0pt, text=white, text width=242pt] at (210,1250) {\fs{16}{\fs{16}\bfseries Invoice Generation Job}\par\fs{11}{\fs{11} [Component: Scheduled job]}\par\fs{11}\strut\par\fs{11}{\fs{11} Runs on the invoice date. Gets residents who were active last month and coordinates creating, storing and emailing each invoice.}\par};
+  \path[draw=c2086C9, fill=c63BEF2, rounded corners=7.2pt] (-110,670) rectangle (130,790);
+  \node[anchor=center, align=center, inner sep=0pt, text=white, text width=242pt] at (10,730) {\fs{16}{\fs{16}\bfseries Payment Reminder Job}\par\fs{11}{\fs{11} [Component: Scheduled job]}\par\fs{11}\strut\par\fs{11}{\fs{11} Runs daily. Finds unpaid invoices that are close to or past their due date and sends reminders.}\par};
+  \path[draw=c2086C9, fill=c63BEF2, rounded corners=7.2pt] (240,1380) rectangle (480,1500);
+  \node[anchor=center, align=center, inner sep=0pt, text=white, text width=242pt] at (360,1440) {\fs{16}{\fs{16}\bfseries Payment Calculator}\par\fs{11}{\fs{11} [Component: Service]}\par\fs{11}\strut\par\fs{11}{\fs{11} Calculates each resident’s total (rent plus fees) and the due date from the configured due window.}\par};
+  \path[draw=c2086C9, fill=c63BEF2, rounded corners=7.2pt] (550,1380) rectangle (790,1500);
+  \node[anchor=center, align=center, inner sep=0pt, text=white, text width=242pt] at (670,1440) {\fs{16}{\fs{16}\bfseries Payment Link Client}\par\fs{11}{\fs{11} [Component: REST client]}\par\fs{11}\strut\par\fs{11}{\fs{11} Asks the Payment Provider for a payment link for an invoice and returns the link URL.}\par};
+  \path[draw=c2086C9, fill=c63BEF2, rounded corners=7.2pt] (440,1030) rectangle (680,1150);
+  \node[anchor=center, align=center, inner sep=0pt, text=white, text width=242pt] at (560,1090) {\fs{16}{\fs{16}\bfseries PDF Invoice Generator}\par\fs{11}{\fs{11} [Component: PDF library]}\par\fs{11}\strut\par\fs{11}{\fs{11} Generates the standardized invoice PDF}\par};
+  \path[draw=c2086C9, fill=c63BEF2, rounded corners=7.2pt] (340,680) rectangle (580,800);
+  \node[anchor=center, align=center, inner sep=0pt, text=white, text width=242pt] at (460,740) {\fs{16}{\fs{16}\bfseries Email Notification Service}\par\fs{11}{\fs{11} [Component: SMTP client]}\par\fs{11}\strut\par\fs{11}{\fs{11} Writes personalized invoice and reminder emails, attaches the PDF, sends them and retries on failure.}\par};
+  \path[draw=c2086C9, fill=c63BEF2, rounded corners=7.2pt] (-100,1510) rectangle (140,1630);
+  \node[anchor=center, align=center, inner sep=0pt, text=white, text width=242pt] at (20,1570) {\fs{16}{\fs{16}\bfseries Invoice Repository}\par\fs{11}{\fs{11} [Component: Data access (SQL)]}\par\fs{11}\strut\par\fs{11}{\fs{11} Reads configuration, residents, prices and fees, and stores invoices with status Unpaid and their payment link.}\par};
+  \draw[draw=c828282, {}-{Triangle[length=10pt,width=8pt]}, rounded corners=17.6pt] (-4.9,987.6) -- (-4.9,1248.8) -- (-40,1248.8) -- (-40,1510);
+  \node[anchor=center, align=center, inner sep=1pt, text=c404040, fill=white] at (-4.9,1231) {{\fs{10}\bfseries Reads billing configuration}};
+  \draw[draw=c828282, {}-{Triangle[length=10pt,width=8pt]}, rounded corners=28pt] (70,990) -- (70,1092.3) -- (136.8,1092.3) -- (136.8,1194.7);
+  \node[anchor=center, align=center, inner sep=1pt, text=c404040, fill=white] at (103.4,1092.3) {{\fs{10}\bfseries Triggers on configured invoice date}};
+  \draw[draw=c828282, {}-{Triangle[length=10pt,width=8pt]}, rounded corners=19.8pt] (70,870) -- (70,830.4) -- (-21.7,830.4) -- (-21.7,790.8);
+  \node[anchor=center, align=center, inner sep=1pt, text=c404040, fill=white] at (2.8,830.4) {{\fs{10}\bfseries Triggers daily}};
+  \draw[draw=c828282, {}-{Triangle[length=10pt,width=8pt]}, rounded corners=10pt] (90,1280) -- (70,1280) -- (70,1385) -- (90,1385) -- (90,1510);
+  \node[anchor=center, align=center, inner sep=1pt, text=c404040, fill=white] at (80,1385) {{\fs{10}\bfseries Reads active residents; stores invoices}};
+  \draw[draw=c828282, {Triangle[length=9pt,width=7pt]}-{}, rounded corners=17.6pt] (311.8,1380.4) -- (311.8,1345.2) -- (270,1345.2) -- (270,1310);
+  \node[anchor=center, align=center, inner sep=1pt, text=c404040, fill=white] at (276.8,1347.2) {{\fs{10}\bfseries Calculates amount and due date}};
+  \draw[draw=c828282, {}-{Triangle[length=10pt,width=8pt]}, rounded corners=28pt] (300,1500) -- (300,1570) -- (140,1570);
+  \node[anchor=center, align=center, inner sep=1pt, text=c404040, fill=white] at (255,1570) {{\fs{10}\bfseries Reads room prices and fees}};
+  \draw[draw=c828282, {}-{Triangle[length=10pt,width=8pt]}, rounded corners=28pt] (329,1264.5) -- (594.9,1264.5) -- (594.9,1382.2);
+  \node[anchor=center, align=center, inner sep=1pt, text=c404040, fill=white] at (586.6,1264.5) {{\fs{10}\bfseries Requests payment link}};
+  \draw[draw=c828282, {}-{Triangle[length=10pt,width=8pt]}, rounded corners=28pt] (194.6,1194.1) -- (194.6,997) -- (460,997) -- (460,800);
+  \node[anchor=center, align=center, inner sep=1pt, text=c404040, fill=white] at (268.1,997) {{\fs{10}\bfseries Sends invoice email}};
+  \draw[draw=c828282, {}-{Triangle[length=10pt,width=8pt]}, rounded corners=9.2pt] (-76.2,786.6) -- (-76.2,1148.3) -- (-94.5,1148.3) -- (-94.5,1510);
+  \node[anchor=center, align=center, inner sep=1pt, text=c404040, fill=white] at (-85.3,1148.3) {{\fs{10}\bfseries Reads unpaid invoices}};
+  \draw[draw=c828282, {}-{Triangle[length=10pt,width=8pt]}, rounded corners=5pt] (130,730) -- (235,730) -- (235,740) -- (340,740);
+  \node[anchor=center, align=center, inner sep=1pt, text=c404040, fill=white] at (235,735) {{\fs{10}\bfseries Sends payment reminder}};
+  \draw[draw=c828282, {}-{Triangle[length=10pt,width=8pt]}, rounded corners=28pt] (210,1190) -- (210,1104.5) -- (440,1104.5);
+  \node[anchor=center, align=center, inner sep=1pt, text=c404040, fill=white] at (282.3,1104.5) {{\fs{10}\bfseries Generates PDF invoice}};
+  \draw[draw=c828282, {}-{Triangle[length=10pt,width=8pt]}, rounded corners=22.5pt] (20,1630) -- (20,1675) -- (200,1675) -- (200,1720);
+  \node[anchor=center, align=center, inner sep=1pt, text=c404040, fill=white] at (110,1675) {{\fs{10}\bfseries Reads residents, writes invoices}\\{\fs{10} [SQL]}};
+\end{tikzpicture}
+\end{document}

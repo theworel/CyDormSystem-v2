@@ -1,0 +1,59 @@
+% C4 Level 1 - System context
+% Reverse-engineered from the original draw.io export (see *_orig.png).
+% Coordinates are draw.io pixels (1px = 1pt), y grows downwards.
+\documentclass[tikz,border=10pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage[scaled]{helvet}
+\renewcommand\familydefault{\sfdefault}
+\hyphenpenalty=10000 \exhyphenpenalty=10000
+\usetikzlibrary{arrows.meta}
+\newcommand\fs[1]{\fontsize{#1}{\fpeval{1.2*#1}}\selectfont}
+\definecolor{c06315C}{HTML}{06315C}
+\definecolor{c083F75}{HTML}{083F75}
+\definecolor{c0D5091}{HTML}{0D5091}
+\definecolor{c1061B0}{HTML}{1061B0}
+\definecolor{c404040}{HTML}{404040}
+\definecolor{c736782}{HTML}{736782}
+\definecolor{c828282}{HTML}{828282}
+\definecolor{c8C8496}{HTML}{8C8496}
+\definecolor{cCCCCCC}{HTML}{CCCCCC}
+\begin{document}
+\begin{tikzpicture}[x=1pt, y=-1pt, line join=round]
+  \path[draw=c06315C, fill=c083F75, rounded corners=28.8pt] (-250,84.8) rectangle (-50,200);
+  \path[draw=c06315C, fill=c083F75] (-150,61) circle[radius=41pt];
+  \node[anchor=center, align=center, inner sep=0pt, text=white, text width=202pt] at (-150,142.4) {\fs{16}{\fs{16}\bfseries Student}\par\fs{11}{\fs{11} [Person]}\par\fs{11}\strut\par\fs{11}{\fs{11}\color{cCCCCCC} books study rooms, laundry machines and the gym, pays rent, adds balance, sends complaints and service or cleaning requests, and leaves their room.}\par};
+  \path[draw=c06315C, fill=c083F75, rounded corners=28.8pt] (250,44.8) rectangle (450,160);
+  \path[draw=c06315C, fill=c083F75] (350,21) circle[radius=41pt];
+  \node[anchor=center, align=center, inner sep=0pt, text=white, text width=202pt] at (350,102.4) {\fs{16}{\fs{16}\bfseries Admin}\par\fs{11}{\fs{11} [Person]}\par\fs{11}\strut\par\fs{11}{\fs{11}\color{cCCCCCC} registers and removes students, assigns rooms, sets prices and fees, checks availability, broadcasts messages and configures invoicing}\par};
+  \path[draw=c06315C, fill=c083F75, rounded corners=28.8pt] (660,74.8) rectangle (860,190);
+  \path[draw=c06315C, fill=c083F75] (760,51) circle[radius=41pt];
+  \node[anchor=center, align=center, inner sep=0pt, text=white, text width=202pt] at (760,132.4) {\fs{16}{\fs{16}\bfseries Housekeeper}\par\fs{11}{\fs{11} [Person]}\par\fs{11}\strut\par\fs{11}{\fs{11}\color{cCCCCCC} sees which rooms need cleaning and handles laundry machine status.}\par};
+  \path[draw=c06315C, fill=c083F75, rounded corners=28.8pt] (740,344.8) rectangle (940,460);
+  \path[draw=c06315C, fill=c083F75] (840,321) circle[radius=41pt];
+  \node[anchor=center, align=center, inner sep=0pt, text=white, text width=202pt] at (840,402.4) {\fs{16}{\fs{16}\bfseries Technician}\par\fs{11}{\fs{11} [Person]}\par\fs{11}\strut\par\fs{11}{\fs{11}\color{cCCCCCC} gets notified about problems reported in rooms.}\par};
+  \draw[draw=c828282, {}-{Triangle[length=10pt,width=8pt]}] (-55,171.9) -- (110,171.9) -- (110,320);
+  \node[anchor=center, align=center, inner sep=1pt, text=c404040, fill=white] at (110,205.1) {{\fs{10}\bfseries Books facilities, pays rent, submits complaints and requests}\\{\fs{10} []}};
+  \draw[draw=c828282, {}-{Triangle[length=10pt,width=8pt]}] (300,160) -- (300,320);
+  \node[anchor=center, align=center, inner sep=1pt, text=c404040, fill=white] at (300,240) {{\fs{10}\bfseries Manages residents, rooms, pricing and billing}\\{\fs{10} []}};
+  \draw[draw=c828282, {}-{Triangle[length=10pt,width=8pt]}, rounded corners=28pt] (710,190) -- (710,350) -- (340,350);
+  \node[anchor=center, align=center, inner sep=1pt, text=c404040, fill=white] at (605,350) {{\fs{10}\bfseries Views cleaning tasks, updates room status}\\{\fs{10} []}};
+  \draw[draw=c828282, {}-{Triangle[length=10pt,width=8pt]}] (740,380) -- (340,380);
+  \node[anchor=center, align=center, inner sep=1pt, text=c404040, fill=white] at (603.4,380) {{\fs{10}\bfseries Views and resolves maintenance issues}};
+  \draw[draw=c828282, {}-{Triangle[length=10pt,width=8pt]}, rounded corners=28pt] (341.9,432.7) -- (570,432.7) -- (570,650);
+  \node[anchor=center, align=center, inner sep=1pt, text=c404040, fill=white] at (570,508.2) {{\fs{10}\bfseries Processes payments}\\{\fs{10} [HTTPS]}};
+  \draw[draw=c828282, {}-{Triangle[length=10pt,width=8pt]}, rounded corners=16.5pt] (160,440) -- (160,552.3) -- (193,552.3) -- (193,664.6);
+  \node[anchor=center, align=center, inner sep=1pt, text=c404040, fill=white] at (193,594.8) {{\fs{10}\bfseries Sends invoices, reminders and notifications}\\{\fs{10} [SMTP]}};
+  \draw[draw=c828282, {}-{Triangle[length=10pt,width=8pt]}] (100,410) -- (-80,410) -- (-80,585);
+  \node[anchor=center, align=center, inner sep=1pt, text=c404040, fill=white] at (-80,443) {{\fs{10}\bfseries Unlocks and locks machines}};
+  \draw[draw=c828282, {}-{Triangle[length=10pt,width=8pt]}] (90.7,735.5) -- (-238.4,735.5) -- (-238.4,191.7);
+  \node[anchor=center, align=center, inner sep=1pt, text=c404040, fill=white] at (-238.4,462.4) {{\fs{10}\bfseries Delivers emails}};
+  \path[draw=c0D5091, fill=c1061B0, rounded corners=12pt] (100,320) rectangle (340,440);
+  \node[anchor=center, align=center, inner sep=0pt, text=white, text width=242pt] at (220,380) {\fs{16}{\fs{16}\bfseries CyDorm System}\par\fs{11}{\fs{11} [Software System]}\par\fs{11}\strut\par\fs{11}{\fs{11}\color{cCCCCCC} Manages residents, rooms, facility bookings, billing and communication for the dormitory}\par};
+  \path[draw=c736782, fill=c8C8496, rounded corners=12pt] (90,660) rectangle (330,780);
+  \node[anchor=center, align=center, inner sep=0pt, text=white, text width=242pt] at (210,720) {\fs{16}{\fs{16}\bfseries Mail Provider}\par\fs{11}{\fs{11} [Software System]}\par};
+  \path[draw=c736782, fill=c8C8496, rounded corners=12pt] (-200,585) rectangle (40,705);
+  \node[anchor=center, align=center, inner sep=0pt, text=white, text width=242pt] at (-80,645) {\fs{16}{\fs{16}\bfseries Smart Laundry Machines}\par\fs{11}{\fs{11} [IoT controller]}\par};
+  \path[draw=c736782, fill=c8C8496, rounded corners=12pt] (420,650) rectangle (660,770);
+  \node[anchor=center, align=center, inner sep=0pt, text=white, text width=242pt] at (540,710) {\fs{16}{\fs{16}\bfseries Payment Provider}\par\fs{11}{\fs{11} [Software System]}\par};
+\end{tikzpicture}
+\end{document}

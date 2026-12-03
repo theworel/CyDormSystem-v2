@@ -1,0 +1,47 @@
+% C4 Dynamic diagram - Study room and gym booking
+% Reverse-engineered from the original draw.io export (see *_orig.png).
+% Coordinates are draw.io pixels (1px = 1pt), y grows downwards.
+\documentclass[tikz,border=10pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage[scaled]{helvet}
+\renewcommand\familydefault{\sfdefault}
+\hyphenpenalty=10000 \exhyphenpenalty=10000
+\usetikzlibrary{arrows.meta}
+\newcommand\fs[1]{\fontsize{#1}{\fpeval{1.2*#1}}\selectfont}
+\definecolor{c222222}{HTML}{222222}
+\definecolor{c292929}{HTML}{292929}
+\definecolor{c333333}{HTML}{333333}
+\definecolor{c555555}{HTML}{555555}
+\definecolor{c767676}{HTML}{767676}
+\definecolor{c9B9B9B}{HTML}{9B9B9B}
+\begin{document}
+\begin{tikzpicture}[x=1pt, y=-1pt, line join=round]
+  \node[anchor=west, align=left, inner sep=0pt, text=c222222, text width=652pt] at (22,31) {\fs{24}{\fs{24}\bfseries Study Room and Gym Booking}\par};
+  \node[anchor=west, align=left, inner sep=0pt, text=c222222, text width=632pt] at (22,65.5) {\fs{14}{\fs{14} Successful reservation \textperiodcentered{} David Erwin}\par};
+  \path[draw=c9B9B9B, fill=none] (235,106) rectangle (1065,466);
+  \node[anchor=south west, align=left, inner sep=0pt, text=c333333, text width=820pt] at (243,458) {\fs{14}{\fs{14}\bfseries CyDormSystem}{\fs{14}  [Software System]}\par};
+  \path[draw=c767676, fill=white] (20,167) rectangle (165,254);
+  \node[anchor=center, align=center, inner sep=0pt, text=c222222, text width=141pt] at (92.5,210.5) {\fs{15}{\fs{15}\bfseries Student}\par\fs{11}{\fs{11} [Person]}\par\fs{13}{\fs{13} Has chosen a slot}\par};
+  \path[draw=c767676, fill=white] (300,167) rectangle (470,254);
+  \node[anchor=center, align=center, inner sep=0pt, text=c222222, text width=166pt] at (385,210.5) {\fs{15}{\fs{15}\bfseries UI}\par\fs{11}{\fs{11} [Container: SPA]}\par\fs{13}{\fs{13} Shows availability and confirmation}\par};
+  \path[draw=c767676, fill=white] (624,167) rectangle (794,254);
+  \node[anchor=center, align=center, inner sep=0pt, text=c222222, text width=166pt] at (709,210.5) {\fs{15}{\fs{15}\bfseries API Application}\par\fs{11}{\fs{11} [Container]}\par\fs{13}{\fs{13} Checks access and handles the booking}\par};
+  \path[draw=c767676, fill=white] (624,340) rectangle (794,427);
+  \node[anchor=center, align=center, inner sep=0pt, text=c222222, text width=166pt] at (709,383.5) {\fs{15}{\fs{15}\bfseries Database}\par\fs{11}{\fs{11} [Container]}\par\fs{13}{\fs{13} Stores reservations}\par};
+  \path[draw=c767676, fill=white] (1100,167) rectangle (1270,254);
+  \node[anchor=center, align=center, inner sep=0pt, text=c222222, text width=166pt] at (1185,210.5) {\fs{15}{\fs{15}\bfseries Mail Provider}\par\fs{11}{\fs{11} [Software System]}\par\fs{13}{\fs{13} Delivers the confirmation email}\par};
+  \draw[draw=c555555, dash pattern=on 5pt off 4pt, {}-{Triangle[length=9pt,width=7pt]}] (165,189.6) -- (300,189.6);
+  \node[anchor=center, align=center, inner sep=1pt, text=c292929, fill=white] at (232.5,166.6) {{\fs{12} 1. Confirm the}\\{\fs{12} selected slot}};
+  \draw[draw=c555555, dash pattern=on 5pt off 4pt, {}-{Triangle[length=9pt,width=7pt]}] (470,189.6) -- (624,189.6);
+  \node[anchor=center, align=center, inner sep=1pt, text=c292929, fill=white] at (547,166.6) {{\fs{12} 2. Submit booking}\\{\fs{12} [JSON/HTTPS]}};
+  \draw[draw=c555555, dash pattern=on 5pt off 4pt, {}-{Triangle[length=9pt,width=7pt]}] (709,254) -- (709,340);
+  \node[anchor=center, align=center, inner sep=1pt, text=c292929, fill=white] at (803,297) {{\fs{12} 3. Recheck and save}\\{\fs{12} in one transaction}};
+  \draw[draw=c555555, dash pattern=on 5pt off 4pt, {}-{Triangle[length=9pt,width=7pt]}] (624,230.5) -- (470,230.5);
+  \node[anchor=center, align=center, inner sep=1pt, text=c292929, fill=white] at (547,249.5) {{\fs{12} 4. Return confirmation}};
+  \draw[draw=c555555, dash pattern=on 5pt off 4pt, {}-{Triangle[length=9pt,width=7pt]}] (300,230.5) -- (165,230.5);
+  \node[anchor=center, align=center, inner sep=1pt, text=c292929, fill=white] at (232.5,249.5) {{\fs{12} 5. Show confirmation}};
+  \draw[draw=c555555, dash pattern=on 5pt off 4pt, {}-{Triangle[length=9pt,width=7pt]}] (794,207) -- (1100,207);
+  \node[anchor=center, align=center, inner sep=1pt, text=c292929, fill=white] at (947,192) {{\fs{12} 6. Send confirmation email [SMTP]}};
+  \node[anchor=west, align=left, inner sep=0pt, text=c222222, text width=1202pt] at (22,496) {\fs{14}{\fs{14} If someone else books the slot first, the student is asked to choose another time.}\par};
+\end{tikzpicture}
+\end{document}

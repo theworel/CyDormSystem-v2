@@ -1,0 +1,161 @@
+% CyDormSystem - Architecture Decomposition
+% Layers (rows) x business modules (columns); each orange box is a component,
+% each ellipse one of its responsibilities.
+% Reverse-engineered from the original export (see *_orig.pdf).
+% Coordinates are pixels of the original page rendered at 110 dpi, y grows downwards.
+\documentclass{article}
+\usepackage[a4paper,landscape,margin=0pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[scaled]{helvet}
+\renewcommand\familydefault{\sfdefault}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric}
+\usepackage{hyperref}
+\hypersetup{pdftitle={CyDormSystem — Architecture Decomposition}}
+\pagestyle{empty}
+\hyphenpenalty=10000 \exhyphenpenalty=10000
+
+\definecolor{band}{HTML}{F5A84A}      % layer / module bands (drawn half transparent)
+\definecolor{group}{HTML}{F7941D}     % component boxes
+\definecolor{groupline}{HTML}{B35900}
+\definecolor{resp}{HTML}{E0670E}      % responsibility ellipses
+\definecolor{respline}{HTML}{7A3500}
+\definecolor{ink}{HTML}{1A1A1A}
+
+\tikzset{
+  band/.style={fill=band, fill opacity=0.5, draw=none, rounded corners=14pt},
+  bandlabel/.style={text=ink, font=\bfseries\fontsize{11}{13}\selectfont, align=center},
+  group/.style={fill=group, draw=groupline, line width=0.4pt},
+  grouptitle/.style={text=white, font=\bfseries\fontsize{7.5}{9}\selectfont, anchor=north},
+  resp/.style={ellipse, fill=resp, draw=respline, line width=0.6pt, text=white,
+               font=\bfseries\fontsize{5.6}{6.6}\selectfont, align=center,
+               minimum width=#1, minimum height=27pt, inner sep=0pt},
+  resp/.default=67pt,
+}
+% \group{x1}{y1}{x2}{y2}{title}
+\newcommand\group[5]{%
+  \draw[group] (#1,#2) rectangle (#3,#4);
+  \node[grouptitle] at ({(#1+#3)/2},#2+4) {#5};}
+% \resp[width]{cx}{cy}{text}
+\newcommand\resp[4][67pt]{\node[resp=#1] at (#2,#3) {#4};}
+
+\begin{document}
+\noindent\begin{tikzpicture}[x=0.6545pt, y=-0.6545pt]
+  \useasboundingbox (0,0) rectangle (1286,909);
+
+  % ---- module columns and layer rows (overlapping translucent bands) ----
+  \foreach \x/\X/\name in {217/455/Resident Management, 472/721/Facility Booking,
+                           738/987/Billing \& Payments, 1004/1253/Communication} {
+    \fill[band] (\x,51) rectangle (\X,871);
+    \node[bandlabel] at ({(\x+\X)/2},78) {\name};
+  }
+  \foreach \y/\Y/\name in {106/286/Presentation, 308/607/{Business /\\ Application},
+                           630/862/{Persistence /\\ Infrastructure}} {
+    \fill[band] (30,\y) rectangle (1258,\Y);
+    \node[bandlabel] at (122,{(\y+\Y)/2}) {\name};
+  }
+
+  % ================= Presentation =================
+  \group{225}{115}{447}{277}{Resident Portal UI}
+  \resp{282}{166}{Display student\\registration form}
+  \resp{389}{166}{Display duplicate\\error message}
+  \resp[78pt]{336}{232}{View resident\\profile \& status}
+
+  \group{480}{115}{713}{277}{Facility \& Ops Display}
+  \resp{538}{166}{Display free\\laundry machines}
+  \resp{652}{166}{Display machine\\ETA \& cycle timer}
+  \resp{538}{232}{Display study-room\\\& gym search}
+  \resp{652}{232}{Display cleaning \&\\maintenance tasks}
+
+  \group{746}{115}{979}{277}{Billing \& Wallet UI}
+  \resp{804}{166}{Display balance\\\& add-balance}
+  \resp{918}{166}{Display billing\\configuration}
+  \resp[81pt]{861}{232}{Display cycle\\history \& receipts}
+
+  \group{1012}{115}{1245}{277}{Complaints \& Requests UI}
+  \resp{1070}{166}{Display complaint\\submission form}
+  \resp{1184}{166}{Display room\\request form}
+  \resp[84pt]{1127}{232}{Display admin\\inbox \& unread}
+
+  % ================= Business / Application =================
+  \group{225}{316}{447}{465}{Registration Service}
+  \resp{282}{367}{Collect \& validate\\student details}
+  \resp{389}{367}{Check duplicate\\student ID}
+  \resp{282}{427}{Verify application\\documents}
+  \resp{389}{427}{Identify missing\\documents}
+
+  \group{480}{316}{713}{465}{Booking Service}
+  \resp{538}{367}{Filter free\\facilities}
+  \resp{652}{367}{Check time\\slot overlaps}
+  \resp{538}{427}{Suggest nearest\\free slots}
+  \resp{652}{427}{Create \& cancel\\bookings}
+
+  \group{746}{316}{979}{465}{Billing \& Wallet Service}
+  \resp{804}{367}{Validate billing\\config}
+  \resp{918}{367}{Check balance \&\\charge laundry}
+  \resp{804}{427}{Update balance\\on top-up}
+  \resp{918}{427}{Calculate rent\\\& due date}
+
+  \group{1012}{316}{1245}{465}{Complaint \& Request Svc}
+  \resp{1070}{367}{Validate \& route\\complaints}
+  \resp{1184}{367}{Count unseen\\admin messages}
+  \resp[84pt]{1127}{427}{Send user\\confirmation}
+
+  \group{225}{474}{447}{599}{Resident \& Contract Mgr}
+  \resp{285}{520}{Approve \& save\\application}
+  \resp{389}{520}{Trigger contract\\signature}
+  \resp[81pt]{336}{569}{Supply resident\\\& room prices}
+
+  \group{480}{474}{713}{599}{Maintenance \& Cleaning}
+  \resp{538}{520}{Update machine\\fault status}
+  \resp{652}{520}{Route cleaning \&\\repair tasks}
+  \resp{538}{569}{Validate task\\transitions}
+  \resp{652}{569}{Update room\\readiness}
+
+  \group{746}{474}{979}{599}{Invoice Scheduler}
+  \resp{804}{520}{Schedule monthly\\invoice job}
+  \resp{918}{520}{Monitor worker\\job health}
+  \resp[81pt]{861}{569}{Flag unpaid \&\\overdue invoices}
+
+  \group{1012}{474}{1245}{599}{Notification Composer}
+  \resp{1070}{520}{Compose contract\\\& doc emails}
+  \resp{1184}{520}{Compose invoice\\\& reminders}
+  \resp[84pt]{1127}{569}{Compose booking\\\& task alerts}
+
+  % ================= Persistence / Infrastructure =================
+  \group{225}{638}{447}{745}{Resident Repository}
+  \resp{282}{695}{Store \& query\\student records}
+  \resp{389}{695}{Fetch \& store\\documents}
+
+  \group{480}{638}{713}{745}{Facility Repository}
+  \resp{538}{695}{Store bookings\\\& machines}
+  \resp{652}{695}{Store cleaning \&\\repair tasks}
+
+  \group{746}{638}{979}{745}{Billing Repository}
+  \resp{804}{695}{Store config\\\& balances}
+  \resp{918}{695}{Store invoices\\\& receipts}
+
+  \group{1012}{638}{1245}{745}{Communication Repository}
+  \resp{1070}{695}{Store complaints\\\& read state}
+  \resp{1184}{695}{Store email\\delivery status}
+
+  \group{225}{753}{447}{853}{Auth \& RBAC}
+  \resp{282}{808}{Authenticate\\4 user roles}
+  \resp{389}{808}{Enforce role\\permissions}
+
+  \group{480}{753}{713}{853}{Laundry IoT Adapter}
+  \resp{538}{808}{Unlock \& lock\\machines (MQTT)}
+  \resp{652}{808}{Monitor cycle\\completion}
+
+  \group{746}{753}{979}{853}{PDF \& Payment Adapter}
+  \resp{804}{808}{Render PDF\\invoice}
+  \resp{918}{808}{Create link \&\\verify webhook}
+
+  \group{1012}{753}{1153}{853}{Email Gateway}
+  \node[resp=79pt, minimum height=22pt] at (1082,790) {Send email + PDF};
+  \node[resp=79pt, minimum height=22pt] at (1082,830) {Retry on failure};
+
+  \group{1158}{753}{1245}{853}{Audit Logger}
+  \node[resp=50pt, minimum height=31pt] at (1201,808) {Record\\audit logs};
+\end{tikzpicture}
+\end{document}

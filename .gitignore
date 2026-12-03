@@ -10,3 +10,6 @@ cours/
 # Temporary files & logs
 *.tmp
 *.log
+
+# LaTeX build intermediates (see Makefile)
+build/

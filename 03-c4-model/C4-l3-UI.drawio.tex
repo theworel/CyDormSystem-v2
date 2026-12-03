@@ -1,0 +1,72 @@
+% C4 Level 3 - Component diagram: UI
+% Reverse-engineered from the original draw.io export (see *_orig.png).
+% Coordinates are draw.io pixels (1px = 1pt), y grows downwards.
+\documentclass[tikz,border=10pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage[scaled]{helvet}
+\renewcommand\familydefault{\sfdefault}
+\hyphenpenalty=10000 \exhyphenpenalty=10000
+\usetikzlibrary{arrows.meta}
+\newcommand\fs[1]{\fontsize{#1}{\fpeval{1.2*#1}}\selectfont}
+\definecolor{c0E7DAD}{HTML}{0E7DAD}
+\definecolor{c2086C9}{HTML}{2086C9}
+\definecolor{c23A2D9}{HTML}{23A2D9}
+\definecolor{c333333}{HTML}{333333}
+\definecolor{c63BEF2}{HTML}{63BEF2}
+\definecolor{c666666}{HTML}{666666}
+\definecolor{cE6E6E6}{HTML}{E6E6E6}
+\begin{document}
+\begin{tikzpicture}[x=1pt, y=-1pt, line join=round]
+  \path[draw=c666666, fill=none, dash pattern=on 8pt off 4pt, rounded corners=10pt] (220,330) rectangle (1500,1120);
+  \node[anchor=south west, align=left, inner sep=0pt, text=c333333, text width=1266pt] at (230,1110) {\fs{16}{\fs{16}\bfseries UI}\par\fs{11}{\fs{11} [Container]}\par};
+  \path[draw=c0E7DAD, fill=c23A2D9, rounded corners=12pt] (710,90) rectangle (950,210);
+  \node[anchor=center, align=center, inner sep=0pt, text=white, text width=242pt] at (830,150) {\fs{16}{\fs{16}\bfseries API Application}\par\fs{11}{\fs{11} [Container: ]}\par\fs{11}\strut\par\fs{11}{\fs{11}\color{cE6E6E6} All business logic: Resident Management, Facility Booking, Billing \& Payments, Communication.}\par};
+  \draw[draw=black, {}-{Triangle[length=9pt,width=7pt]}] (570,590) -- (728,590) -- (728,952);
+  \node[anchor=center, align=center, inner sep=1pt, fill=white] at (649.9,590) {{\fs{11} Log maintenace action}};
+  \path[draw=c2086C9, fill=c63BEF2, rounded corners=7.2pt] (330,530) rectangle (570,650);
+  \node[anchor=center, align=center, inner sep=0pt, text=white, text width=242pt] at (450,590) {\fs{16}{\fs{16}\bfseries Operations \& Maintenance View}\par\fs{11}{\fs{11} [Component: Service]}\par\fs{11}\strut\par\fs{11}{\fs{11} Dashboad used by the cleaning and maintenance worker. Provide them with informations about maintenance and room and laundry status}\par};
+  \path[draw=c2086C9, fill=c63BEF2, rounded corners=7.2pt] (1120,678) rectangle (1360,798);
+  \node[anchor=center, align=center, inner sep=0pt, text=white, text width=242pt] at (1240,738) {\fs{16}{\fs{16}\bfseries Facility Booking View}\par\fs{11}{\fs{11} [Component: Service]}\par\fs{11}\strut\par\fs{11}{\fs{11} Searches available laundry machines, study rooms and gym slots. Shows alternatives and lets students book, view or cancel reservations.}\par};
+  \draw[draw=black, {}-{Triangle[length=9pt,width=7pt]}] (1241,650) -- (1241,660) -- (910,660) -- (910,950);
+  \node[anchor=center, align=center, inner sep=1pt, fill=white] at (957,656) {{\fs{11} Log balance action}};
+  \path[draw=c2086C9, fill=c63BEF2, rounded corners=7.2pt] (1121,530) rectangle (1361,650);
+  \node[anchor=center, align=center, inner sep=0pt, text=white, text width=242pt] at (1241,590) {\fs{16}{\fs{16}\bfseries Balance View}\par\fs{11}{\fs{11} [Component: Service]}\par\fs{11}\strut\par\fs{11}{\fs{11} Displays the Balance of the student and let him put more money.}\par};
+  \path[draw=c2086C9, fill=c63BEF2, rounded corners=7.2pt] (1120,825) rectangle (1360,945);
+  \node[anchor=center, align=center, inner sep=0pt, text=white, text width=242pt] at (1240,885) {\fs{16}{\fs{16}\bfseries Complaints \& Messaging View}\par\fs{11}{\fs{11} [Component: Service]}\par\fs{11}\strut\par\fs{11}{\fs{11} Display a form where the student can write the message and send it to the administrator.}\par};
+  \path[draw=c2086C9, fill=c63BEF2, rounded corners=7.2pt] (710,950) rectangle (950,1070);
+  \node[anchor=center, align=center, inner sep=0pt, text=white, text width=242pt] at (830,1010) {\fs{16}{\fs{16}\bfseries Action logger}\par\fs{11}{\fs{11} [Component: Service]}\par\fs{11}\strut\par\fs{11}{\fs{11} Read the action made by the user.}\par};
+  \path[draw=c2086C9, fill=c63BEF2, rounded corners=7.2pt] (330,705) rectangle (570,825);
+  \node[anchor=center, align=center, inner sep=0pt, text=white, text width=242pt] at (450,765) {\fs{16}{\fs{16}\bfseries Biling View}\par\fs{11}{\fs{11} [Component: Service]}\par\fs{11}\strut\par\fs{11}{\fs{11} Display a page that let an admin change the price and fee amount.}\par};
+  \draw[draw=black, {}-{Triangle[length=9pt,width=7pt]}] (710,410) -- (450,410) -- (450,530);
+  \node[anchor=center, align=center, inner sep=1pt, fill=white] at (520,410) {{\fs{11} Naviguate to}};
+  \draw[draw=black, {}-{Triangle[length=9pt,width=7pt]}] (710,430) -- (600,430) -- (600,774.6) -- (587.1,774.6) -- (587.1,774.4) -- (567.1,774.4);
+  \path[draw=c2086C9, fill=c63BEF2, rounded corners=7.2pt] (710,350) rectangle (950,470);
+  \node[anchor=center, align=center, inner sep=0pt, text=white, text width=242pt] at (830,410) {\fs{16}{\fs{16}\bfseries Authentication \& Role Router}\par\fs{11}{\fs{11} [Component: Service]}\par\fs{11}\strut\par\fs{11}{\fs{11} Manage the user session with informations about the user}\par};
+  \draw[draw=black, {}-{Triangle[length=9pt,width=7pt]}] (1121,380) -- (950,380);
+  \node[anchor=center, align=center, inner sep=1pt, fill=white] at (1035.5,380) {{\fs{11} Send the login data}};
+  \draw[draw=black, {}-{Triangle[length=9pt,width=7pt]}] (1241,470) -- (1241,500) -- (850,500) -- (850,950);
+  \node[anchor=center, align=center, inner sep=1pt, fill=white] at (927,499) {{\fs{11} Log login action}};
+  \path[draw=c2086C9, fill=c63BEF2, rounded corners=7.2pt] (1121,350) rectangle (1361,470);
+  \node[anchor=center, align=center, inner sep=0pt, text=white, text width=242pt] at (1241,410) {\fs{16}{\fs{16}\bfseries User portal}\par\fs{11}{\fs{11} [Component: Service]}\par\fs{11}\strut\par\fs{11}{\fs{11} Form where the user can put his user id and password to login.}\par};
+  \draw[draw=black, {}-{Triangle[length=9pt,width=7pt]}] (830,350) -- (830,210);
+  \node[anchor=center, align=center, inner sep=1pt, fill=white] at (830,280) {{\fs{11} Check the password/Get the user data}};
+  \draw[draw=black, {}-{Triangle[length=9pt,width=7pt]}] (950,410) -- (1070,410) -- (1070,590) -- (1121,590);
+  \draw[draw=black, {}-{Triangle[length=9pt,width=7pt]}] (940,430) -- (1050,430) -- (1050,738) -- (1120,738);
+  \node[anchor=center, align=center, inner sep=1pt, fill=white] at (1050,549) {{\fs{11} Naviguate to}};
+  \draw[draw=black, {}-{Triangle[length=9pt,width=7pt]}] (950,450) -- (1030,450) -- (1030,885) -- (1120,885);
+  \draw[draw=black, {}-{Triangle[length=9pt,width=7pt]}] (330,590) -- (300,590) -- (300,150) -- (710,150);
+  \node[anchor=center, align=center, inner sep=1pt, fill=white] at (481.6,145) {{\fs{11} Fetch tasks and status}};
+  \draw[draw=black, {}-{Triangle[length=9pt,width=7pt]}] (330,765) -- (280,765) -- (280,120) -- (710,120);
+  \node[anchor=center, align=center, inner sep=1pt, fill=white] at (476.5,122) {{\fs{11} Update prices}};
+  \draw[draw=black, {}-{Triangle[length=9pt,width=7pt]}] (1361,590) -- (1400,590) -- (1400,180) -- (950,180);
+  \node[anchor=center, align=center, inner sep=1pt, fill=white] at (1122,180) {{\fs{11} Fetch balance}};
+  \draw[draw=black, {}-{Triangle[length=9pt,width=7pt]}] (1360,730) -- (1430,730) -- (1430,150) -- (950,150);
+  \node[anchor=center, align=center, inner sep=1pt, fill=white] at (1116.2,145) {{\fs{11} Search and manage bookings}};
+  \draw[draw=black, {}-{Triangle[length=9pt,width=7pt]}] (1360,885) -- (1460,885) -- (1460,120) -- (950,120);
+  \node[anchor=center, align=center, inner sep=1pt, fill=white] at (1151,125) {{\fs{11} Send the complaint}};
+  \draw[draw=black, {}-{Triangle[length=9pt,width=7pt]}] (1240,945) -- (1240,1010) -- (950,1010);
+  \node[anchor=center, align=center, inner sep=1pt, fill=white] at (1010,1012) {{\fs{11} Log complaint submission}};
+  \draw[draw=black, {}-{Triangle[length=9pt,width=7pt]}] (440,825) -- (440,1010) -- (710,1010);
+  \node[anchor=center, align=center, inner sep=1pt, fill=white] at (531,1012) {{\fs{11} Log nilling action}};
+\end{tikzpicture}
+\end{document}

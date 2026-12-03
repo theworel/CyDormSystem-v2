@@ -1,0 +1,64 @@
+% C4 Deployment diagram - Development / Testing
+% Reverse-engineered from the original draw.io export (see *_orig.png).
+% Coordinates are draw.io pixels (1px = 1pt), y grows downwards.
+\documentclass[tikz,border=10pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage[scaled]{helvet}
+\renewcommand\familydefault{\sfdefault}
+\hyphenpenalty=10000 \exhyphenpenalty=10000
+\usetikzlibrary{arrows.meta}
+\newcommand\fs[1]{\fontsize{#1}{\fpeval{1.2*#1}}\selectfont}
+\definecolor{c0E7DAD}{HTML}{0E7DAD}
+\definecolor{c23A2D9}{HTML}{23A2D9}
+\definecolor{c333333}{HTML}{333333}
+\definecolor{c404040}{HTML}{404040}
+\definecolor{c736782}{HTML}{736782}
+\definecolor{c828282}{HTML}{828282}
+\definecolor{c888888}{HTML}{888888}
+\definecolor{c8C8496}{HTML}{8C8496}
+\definecolor{cE6E6E6}{HTML}{E6E6E6}
+\definecolor{cFAFAFA}{HTML}{FAFAFA}
+\begin{document}
+\begin{tikzpicture}[x=1pt, y=-1pt, line join=round]
+  \node[anchor=north west, align=left, inner sep=0pt, text=c333333, text width=702pt] at (2,2) {\fs{20}{\fs{20}\bfseries CyDorm System -- Development / Testing Deployment}\par};
+  \path[draw=c888888, fill=white, rounded corners=4pt] (0,50) rectangle (1520,540);
+  \node[anchor=north west, align=left, inner sep=0pt, text=c333333, text width=1512pt] at (12,56) {\fs{13}{\fs{13}\bfseries Developer Machine}\par\fs{11}{\fs{11} [Deployment Node: Local Computer]}\par};
+  \path[draw=c888888, fill=cFAFAFA, rounded corners=4pt] (20,325) rectangle (290,500);
+  \node[anchor=north west, align=left, inner sep=0pt, text=c333333, text width=262pt] at (32,331) {\fs{13}{\fs{13}\bfseries Web Browser}\par\fs{11}{\fs{11} [Deployment Node: Local Browser]}\par};
+  \path[draw=c0E7DAD, fill=c23A2D9, rounded corners=11pt] (40,375) rectangle (270,485);
+  \node[anchor=center, align=center, inner sep=0pt, text=white, text width=232pt] at (155,430) {\fs{15}{\fs{15}\bfseries UI}\par\fs{11}{\fs{11} [Container: Single Page Application]}\par\fs{11}\strut\par\fs{11}{\fs{11}\color{cE6E6E6} UI served locally with live reload.}\par};
+  \path[draw=c888888, fill=cFAFAFA, rounded corners=4pt] (400,100) rectangle (1500,520);
+  \node[anchor=north west, align=left, inner sep=0pt, text=c333333, text width=1092pt] at (412,106) {\fs{13}{\fs{13}\bfseries Docker Compose}\par\fs{11}{\fs{11} [Deployment Node: Local Containers]}\par};
+  \path[draw=c736782, fill=c8C8496, rounded corners=11pt] (440,160) rectangle (670,270);
+  \node[anchor=center, align=center, inner sep=0pt, text=white, text width=232pt] at (555,215) {\fs{15}{\fs{15}\bfseries Laundry Simulator}\par\fs{11}{\fs{11} [Test Double]}\par\fs{11}\strut\par\fs{11}{\fs{11}\color{cE6E6E6} Simulates smart laundry machines locally.}\par};
+  \path[draw=c736782, fill=c8C8496, rounded corners=11pt] (1230,160) rectangle (1460,270);
+  \node[anchor=center, align=center, inner sep=0pt, text=white, text width=232pt] at (1345,215) {\fs{15}{\fs{15}\bfseries Local Mail Server}\par\fs{11}{\fs{11} [Test Double]}\par\fs{11}\strut\par\fs{11}{\fs{11}\color{cE6E6E6} Catches outgoing emails locally for testing.}\par};
+  \path[draw=c0E7DAD, fill=c23A2D9, rounded corners=11pt] (440,375) rectangle (670,485);
+  \node[anchor=center, align=center, inner sep=0pt, text=white, text width=232pt] at (555,430) {\fs{15}{\fs{15}\bfseries API Application}\par\fs{11}{\fs{11} [Container: Web Application]}\par\fs{11}\strut\par\fs{11}{\fs{11}\color{cE6E6E6} Core business logic: residents, bookings, billing and requests.}\par};
+  \path[draw=c0E7DAD, fill=c23A2D9] (845,385) -- (845,477) arc[start angle=180, end angle=360, x radius=105, y radius=-15] -- (1055,385) arc[start angle=0, end angle=180, x radius=105, y radius=-15] -- cycle;
+  \path[draw=c0E7DAD, fill=none] (845,385) arc[start angle=180, end angle=360, x radius=105, y radius=-15];
+  \node[anchor=center, align=center, inner sep=0pt, text=white, text width=212pt] at (950,442.2) {\fs{15}{\fs{15}\bfseries Database}\par\fs{12}{\fs{12} [Container: Relational Database]}\par\fs{12}\strut\par\fs{11}{\fs{11}\color{cE6E6E6} Local database with test data.}\par};
+  \path[draw=c0E7DAD, fill=c23A2D9, rounded corners=11pt] (1230,375) rectangle (1460,485);
+  \node[anchor=center, align=center, inner sep=0pt, text=white, text width=232pt] at (1345,430) {\fs{15}{\fs{15}\bfseries Background Worker}\par\fs{11}{\fs{11} [Container: Scheduled Jobs]}\par\fs{11}\strut\par\fs{11}{\fs{11}\color{cE6E6E6} Generates monthly invoices, PDFs and payment reminders.}\par};
+  \path[draw=c736782, fill=c8C8496, rounded corners=11pt] (835,625) rectangle (1065,735);
+  \node[anchor=center, align=center, inner sep=0pt, text=white, text width=232pt] at (950,680) {\fs{15}{\fs{15}\bfseries Payment Provider}\par\fs{11}{\fs{11} [Software System: Sandbox / Test Mode]}\par\fs{11}\strut\par\fs{11}{\fs{11}\color{cE6E6E6} Processes test payments with test cards.}\par};
+  \draw[draw=c828282, {}-{Triangle[length=10pt,width=8pt]}] (270,430) -- (440,430);
+  \node[anchor=center, align=center, inner sep=1pt, text=c404040, fill=white] at (355,430) {{\fs{10}\bfseries Makes API calls}\\{\fs{10} [JSON/HTTP]}};
+  \draw[draw=c828282, {}-{Triangle[length=10pt,width=8pt]}] (555,375) -- (555,270);
+  \node[anchor=center, align=center, inner sep=1pt, text=c404040, fill=white] at (555,322.5) {{\fs{10}\bfseries Unlocks and locks machines}\\{\fs{10} [MQTT]}};
+  \draw[draw=c828282, {}-{Triangle[length=10pt,width=8pt]}] (670,430) -- (757.5,430) -- (757.5,431) -- (845,431);
+  \node[anchor=center, align=center, inner sep=1pt, text=c404040, fill=white] at (757.5,430.5) {{\fs{10}\bfseries Reads/Writes}\\{\fs{10} [SQL]}};
+  \draw[draw=c828282, {}-{Triangle[length=10pt,width=8pt]}] (1230,430) -- (1142.5,430) -- (1142.5,431) -- (1055,431);
+  \node[anchor=center, align=center, inner sep=1pt, text=c404040, fill=white] at (1142.5,430.5) {{\fs{10}\bfseries Reads residents, writes invoices}\\{\fs{10} [SQL]}};
+  \draw[draw=c828282, {}-{Triangle[length=10pt,width=8pt]}, rounded corners=6pt] (670,397) -- (755,397) -- (755,215) -- (1230,215);
+  \node[anchor=center, align=center, inner sep=1pt, text=c404040, fill=white] at (1025.9,215) {{\fs{10}\bfseries Sends notifications}\\{\fs{10} [SMTP]}};
+  \draw[draw=c828282, {}-{Triangle[length=10pt,width=8pt]}] (1345,375) -- (1345,270);
+  \node[anchor=center, align=center, inner sep=1pt, text=c404040, fill=white] at (1345,322.5) {{\fs{10}\bfseries Sends invoices and reminders}\\{\fs{10} [SMTP]}};
+  \draw[draw=c828282, {}-{Triangle[length=10pt,width=8pt]}] (520.5,485) -- (520.5,704) -- (815,704) -- (815,704.2) -- (835,704.2);
+  \node[anchor=center, align=center, inner sep=1pt, text=c404040, fill=white] at (627.1,704) {{\fs{10}\bfseries Creates test payments}\\{\fs{10} [HTTPS]}};
+  \draw[draw=c828282, {}-{Triangle[length=10pt,width=8pt]}] (835,655.8) -- (590,655.8) -- (590,656) -- (589.5,656) -- (589.5,485);
+  \node[anchor=center, align=center, inner sep=1pt, text=c404040, fill=white] at (672.5,655.8) {{\fs{10}\bfseries Confirms payment (webhook)}\\{\fs{10} [HTTPS]}};
+  \draw[draw=c828282, {}-{Triangle[length=10pt,width=8pt]}, rounded corners=6pt] (1345,485) -- (1345,680) -- (1065,680);
+  \node[anchor=center, align=center, inner sep=1pt, text=c404040, fill=white] at (1274,680) {{\fs{10}\bfseries Creates payment links}\\{\fs{10} [HTTPS]}};
+\end{tikzpicture}
+\end{document}

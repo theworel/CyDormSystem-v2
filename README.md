@@ -9,26 +9,39 @@ CyDormSystem is a web application for managing student dormitories: facility boo
 
 ```text
 CyDormSystem/
+├── Makefile                      # builds every diagram / document from its .tex source
 ├── 01-requirements/
 │   └── features-and-responsibilities.md
 ├── 02-decomposition/
 │   ├── architecture-draft.md
-│   └── architecture-decomposition.pdf
+│   ├── architecture-decomposition.tex      # source  -> architecture-decomposition.pdf
+│   └── architecture-decomposition_orig.pdf # original export, kept for reference
 ├── 03-c4-model/
 │   ├── dynamic-diagram/
-│   │   ├── student-registration-dynamic-diagram.png
-│   │   └── study-room-gym-booking-dynamic-diagram.drawio.png
-│   ├── C4-l3-UI.drawio.png
-│   ├── c4-l1-system.drawio.png
-│   ├── c4-l2-container.drawio.png
-│   ├── c4-l3-api-application.drawio.png
-│   ├── c4-l3-background-worker.drawio.png
-│   ├── c4-deployment-dev.drawio.png
-│   └── c4-deployment-production.drawio.png
+│   │   ├── student-registration-dynamic-diagram.tex
+│   │   └── study-room-gym-booking-dynamic-diagram.drawio.tex
+│   ├── C4-l3-UI.drawio.tex
+│   ├── c4-l1-system.drawio.tex
+│   ├── c4-l2-container.drawio.tex
+│   ├── c4-l3-api-application.drawio.tex
+│   ├── c4-l3-background-worker.drawio.tex
+│   ├── c4-deployment-dev.drawio.tex
+│   └── c4-deployment-production.drawio.tex   # each <name>.tex -> <name>.png (+ <name>_orig.png)
 ├── 04-qualities-and-decisions/
 │   └── adr/
 │       └── README.md
 └── 05-peer-review/
+```
+
+## Building the diagrams
+
+Every diagram and the decomposition PDF are TikZ sources (`*.tex`) that compile into the PNG/PDF linked below.
+The original exports are kept next to them as `*_orig.png` / `*_orig.pdf`.
+
+```sh
+make                                   # build everything (needs pdflatex + pdftoppm)
+make 03-c4-model/c4-l1-system.drawio.png   # build a single diagram
+make clean                             # remove LaTeX intermediates in build/
 ```
 
 ## 01 — Requirements (`01-requirements/`)

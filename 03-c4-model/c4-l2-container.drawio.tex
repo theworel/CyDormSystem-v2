@@ -1,0 +1,83 @@
+% C4 Level 2 - Container diagram
+% Reverse-engineered from the original draw.io export (see *_orig.png).
+% Coordinates are draw.io pixels (1px = 1pt), y grows downwards.
+\documentclass[tikz,border=10pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage[scaled]{helvet}
+\renewcommand\familydefault{\sfdefault}
+\hyphenpenalty=10000 \exhyphenpenalty=10000
+\usetikzlibrary{arrows.meta}
+\newcommand\fs[1]{\fontsize{#1}{\fpeval{1.2*#1}}\selectfont}
+\definecolor{c06315C}{HTML}{06315C}
+\definecolor{c083F75}{HTML}{083F75}
+\definecolor{c0E7DAD}{HTML}{0E7DAD}
+\definecolor{c23A2D9}{HTML}{23A2D9}
+\definecolor{c333333}{HTML}{333333}
+\definecolor{c404040}{HTML}{404040}
+\definecolor{c666666}{HTML}{666666}
+\definecolor{c736782}{HTML}{736782}
+\definecolor{c828282}{HTML}{828282}
+\definecolor{c8C8496}{HTML}{8C8496}
+\definecolor{cCCCCCC}{HTML}{CCCCCC}
+\definecolor{cE6E6E6}{HTML}{E6E6E6}
+\begin{document}
+\begin{tikzpicture}[x=1pt, y=-1pt, line join=round]
+  \path[draw=c06315C, fill=c083F75, rounded corners=28.8pt] (-190,594.8) rectangle (10,710);
+  \path[draw=c06315C, fill=c083F75] (-90,571) circle[radius=41pt];
+  \node[anchor=center, align=center, inner sep=0pt, text=white, text width=202pt] at (-90,652.4) {\fs{16}{\fs{16}\bfseries Student}\par\fs{11}{\fs{11} [Person]}\par\fs{11}\strut\par\fs{11}{\fs{11}\color{cCCCCCC} books study rooms, laundry machines and the gym, pays rent, adds balance, sends complaints and service or cleaning requests, and leaves their room.}\par};
+  \path[draw=c06315C, fill=c083F75, rounded corners=28.8pt] (120,504.8) rectangle (320,620);
+  \path[draw=c06315C, fill=c083F75] (220,481) circle[radius=41pt];
+  \node[anchor=center, align=center, inner sep=0pt, text=white, text width=202pt] at (220,562.4) {\fs{16}{\fs{16}\bfseries Admin}\par\fs{11}{\fs{11} [Person]}\par\fs{11}\strut\par\fs{11}{\fs{11}\color{cCCCCCC} registers and removes students, assigns rooms, sets prices and fees, checks availability, broadcasts messages and configures invoicing}\par};
+  \path[draw=c06315C, fill=c083F75, rounded corners=28.8pt] (360,514.8) rectangle (560,630);
+  \path[draw=c06315C, fill=c083F75] (460,491) circle[radius=41pt];
+  \node[anchor=center, align=center, inner sep=0pt, text=white, text width=202pt] at (460,572.4) {\fs{16}{\fs{16}\bfseries Housekeeper}\par\fs{11}{\fs{11} [Person]}\par\fs{11}\strut\par\fs{11}{\fs{11}\color{cCCCCCC} sees which rooms need cleaning and handles laundry machine status.}\par};
+  \path[draw=c06315C, fill=c083F75, rounded corners=28.8pt] (580,624.8) rectangle (780,740);
+  \path[draw=c06315C, fill=c083F75] (680,601) circle[radius=41pt];
+  \node[anchor=center, align=center, inner sep=0pt, text=white, text width=202pt] at (680,682.4) {\fs{16}{\fs{16}\bfseries Technician}\par\fs{11}{\fs{11} [Person]}\par\fs{11}\strut\par\fs{11}{\fs{11}\color{cCCCCCC} gets notified about problems reported in rooms.}\par};
+  \draw[draw=c828282, {}-{Triangle[length=10pt,width=8pt]}, rounded corners=28pt] (580,650) -- (340,650) -- (340,810);
+  \node[anchor=center, align=center, inner sep=1pt, text=c404040, fill=white] at (443.4,650) {{\fs{10}\bfseries Views and resolves maintenance issues}};
+  \draw[draw=c828282, {}-{Triangle[length=10pt,width=8pt]}, rounded corners=7.3pt] (355.4,1151.8) -- (355.4,1392.9) -- (370,1392.9) -- (370,1634);
+  \node[anchor=center, align=center, inner sep=1pt, text=c404040, fill=white] at (370,1475.8) {{\fs{10}\bfseries Creates payments for balance top-ups}\\{\fs{10} [HTTPS]}};
+  \draw[draw=c828282, {}-{Triangle[length=10pt,width=8pt]}, rounded corners=28pt] (130,1120) -- (-240,1120) -- (-240,980);
+  \node[anchor=center, align=center, inner sep=1pt, text=c404040, fill=white] at (-189.3,1120) {{\fs{10}\bfseries Sends notifications}\\{\fs{10} [SMTP]}};
+  \path[draw=c736782, fill=c8C8496, rounded corners=12pt] (-360,860) rectangle (-120,980);
+  \node[anchor=center, align=center, inner sep=0pt, text=white, text width=242pt] at (-240,920) {\fs{16}{\fs{16}\bfseries Mail Provider}\par\fs{11}{\fs{11} [Software System]}\par\fs{11}\strut\par\fs{11}{\fs{11}\color{cCCCCCC} Sends invoices with PDF attachments, payment reminders and system notifications to residents}\par};
+  \path[draw=c736782, fill=c8C8496, rounded corners=12pt] (500,1634) rectangle (740,1754);
+  \node[anchor=center, align=center, inner sep=0pt, text=white, text width=242pt] at (620,1694) {\fs{16}{\fs{16}\bfseries Smart Laundry Machines}\par\fs{11}{\fs{11} [IoT controller]}\par\fs{11}\strut\par\fs{11}{\fs{11}\color{cCCCCCC} Unlock for a paid cycle and lock again after the cycle and unload.}\par};
+  \path[draw=c736782, fill=c8C8496, rounded corners=12pt] (220,1634) rectangle (460,1754);
+  \node[anchor=center, align=center, inner sep=0pt, text=white, text width=242pt] at (340,1694) {\fs{16}{\fs{16}\bfseries Payment Provider}\par\fs{11}{\fs{11} [Software System]}\par\fs{11}\strut\par\fs{11}{\fs{11}\color{cCCCCCC} Processes rent payments and balance top-ups, and confirms completed payments back to CyDorm.}\par};
+  \path[draw=c666666, fill=none, dash pattern=on 8pt off 4pt, rounded corners=10pt] (-100,780) rectangle (610,1580);
+  \node[anchor=south west, align=left, inner sep=0pt, text=c333333, text width=696pt] at (-90,1570) {\fs{16}{\fs{16}\bfseries CyDorm System}\par\fs{11}{\fs{11} [Software System]}\par};
+  \path[draw=c0E7DAD, fill=c23A2D9, rounded corners=12pt] (160,810) rectangle (400,930);
+  \node[anchor=center, align=center, inner sep=0pt, text=white, text width=242pt] at (280,870) {\fs{16}{\fs{16}\bfseries UI}\par\fs{11}{\fs{11} [Container: Single Page Application]}\par\fs{11}\strut\par\fs{11}{\fs{11}\color{cE6E6E6} The UI for all four roles: booking, balance, complaints, registration, billing configuration, cleaning and maintenance views.}\par};
+  \path[draw=c0E7DAD, fill=c23A2D9, rounded corners=12pt] (130,1030) rectangle (370,1150);
+  \node[anchor=center, align=center, inner sep=0pt, text=white, text width=242pt] at (250,1090) {\fs{16}{\fs{16}\bfseries API Application}\par\fs{11}{\fs{11} [Container: ]}\par\fs{11}\strut\par\fs{11}{\fs{11}\color{cE6E6E6} All business logic: Resident Management, Facility Booking, Billing \& Payments, Communication.}\par};
+  \path[draw=c0E7DAD, fill=c23A2D9, rounded corners=12pt] (-80,1400) rectangle (160,1520);
+  \node[anchor=center, align=center, inner sep=0pt, text=white, text width=242pt] at (40,1460) {\fs{16}{\fs{16}\bfseries Background Worker}\par\fs{11}{\fs{11} [Container: ]}\par\fs{11}\strut\par\fs{11}{\fs{11}\color{cE6E6E6} Generates monthly invoices and PDFs, sends payment reminders.}\par};
+  \path[draw=c0E7DAD, fill=c23A2D9] (-20,1220) -- (-20,1310) arc[start angle=180, end angle=360, x radius=120, y radius=-15] -- (220,1220) arc[start angle=0, end angle=180, x radius=120, y radius=-15] -- cycle;
+  \path[draw=c0E7DAD, fill=none] (-20,1220) arc[start angle=180, end angle=360, x radius=120, y radius=-15];
+  \node[anchor=center, align=center, inner sep=0pt, text=white, text width=242pt] at (100,1276.2) {\fs{16}{\fs{16}\bfseries Database}\par\fs{12}{\fs{12} [Container: ]}\par\fs{12}\strut\par\fs{11}{\fs{11}\color{cE6E6E6} Stores residents, rooms, bookings, balances, invoices, complaints and requests.}\par};
+  \draw[draw=c828282, {}-{Triangle[length=10pt,width=8pt]}, rounded corners=10pt] (160,870) -- (140,870) -- (140,940) -- (250,940) -- (250,1030);
+  \node[anchor=center, align=center, inner sep=1pt, text=c404040, fill=white] at (232.7,940) {{\fs{10}\bfseries Makes API calls}\\{\fs{10} [JSON/HTTP]}};
+  \draw[draw=c828282, {}-{Triangle[length=10pt,width=8pt]}, rounded corners=13.8pt] (267,1150) -- (267,1177.6) -- (160,1177.6) -- (160,1205.1);
+  \node[anchor=center, align=center, inner sep=1pt, text=c404040, fill=white] at (213.5,1177.6) {{\fs{10}\bfseries Reads/Writes}\\{\fs{10} [SQL]}};
+  \draw[draw=c828282, {}-{Triangle[length=10pt,width=8pt]}, rounded corners=8.4pt] (160,1460) -- (180,1460) -- (180,1401.5) -- (163.1,1401.5) -- (163.1,1323);
+  \node[anchor=center, align=center, inner sep=1pt, text=c404040, fill=white] at (163.1,1393.6) {{\fs{10}\bfseries Reads residents, writes invoices}\\{\fs{10} [SQL]}};
+  \draw[draw=c828282, {}-{Triangle[length=10pt,width=8pt]}, rounded corners=15pt] (340,1634) -- (340,1392) -- (310,1392) -- (310,1150);
+  \node[anchor=center, align=center, inner sep=1pt, text=c404040, fill=white] at (325,1392) {{\fs{10}\bfseries Confirms payment (webhook)}\\{\fs{10} [HTTPS]}};
+  \draw[draw=c828282, {}-{Triangle[length=10pt,width=8pt]}, rounded corners=28pt] (-80,1430) -- (-290.6,1430) -- (-290.6,978);
+  \node[anchor=center, align=center, inner sep=1pt, text=c404040, fill=white] at (-290.6,1248.8) {{\fs{10}\bfseries Sends invoices and reminders}\\{\fs{10} [SMTP]}};
+  \draw[draw=c828282, {}-{Triangle[length=10pt,width=8pt]}, rounded corners=28pt] (370,1120) -- (620,1120) -- (620,1634);
+  \node[anchor=center, align=center, inner sep=1pt, text=c404040, fill=white] at (620,1252) {{\fs{10}\bfseries Unlocks and locks machines}\\{\fs{10} [MQTT]}};
+  \draw[draw=c828282, {}-{Triangle[length=10pt,width=8pt]}, rounded corners=21.9pt] (-233.8,860.7) -- (-233.8,654) -- (-190,654);
+  \node[anchor=center, align=center, inner sep=1pt, text=c404040, fill=white] at (-233.8,672.3) {{\fs{10}\bfseries Delivers emails}\\{\fs{10} [SMTP]}};
+  \draw[draw=c828282, {}-{Triangle[length=10pt,width=8pt]}, rounded corners=28pt] (10,665) -- (85,665) -- (85,840) -- (160,840);
+  \node[anchor=center, align=center, inner sep=1pt, text=c404040, fill=white] at (85,723) {{\fs{10}\bfseries Books facilities, pays rent, submits complaints and requests}};
+  \draw[draw=c828282, {}-{Triangle[length=10pt,width=8pt]}, rounded corners=25pt] (170,620) -- (170,715) -- (220,715) -- (220,810);
+  \node[anchor=center, align=center, inner sep=1pt, text=c404040, fill=white] at (170,718.3) {{\fs{10}\bfseries Manages residents, rooms, pricing and billing}};
+  \draw[draw=c828282, {}-{Triangle[length=10pt,width=8pt]}, rounded corners=10pt] (365.4,610) -- (345.4,610) -- (345.4,700) -- (365.4,700) -- (365.4,810);
+  \node[anchor=center, align=center, inner sep=1pt, text=c404040, fill=white] at (355.4,700) {{\fs{10}\bfseries Views cleaning tasks, updates room status}};
+  \draw[draw=c828282, {}-{Triangle[length=10pt,width=8pt]}, rounded corners=28pt] (160,1490) -- (280,1490) -- (280,1634);
+  \node[anchor=center, align=center, inner sep=1pt, text=c404040, fill=white] at (280,1502) {{\fs{10}\bfseries Creates payment links for invoices}\\{\fs{10} [HTTPS]}};
+\end{tikzpicture}
+\end{document}

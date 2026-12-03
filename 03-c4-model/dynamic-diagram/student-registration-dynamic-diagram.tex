@@ -1,0 +1,74 @@
+% C4 Dynamic diagram - Student registration (successful registration)
+% Reverse-engineered from the original export (see *_orig.png).
+% Coordinates are pixels of the original image at 1/2.25 scale (1px = 1pt), y grows downwards.
+\documentclass[tikz,border=0pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage[scaled]{helvet}
+\renewcommand\familydefault{\sfdefault}
+\usetikzlibrary{arrows.meta}
+\hyphenpenalty=10000 \exhyphenpenalty=10000
+\newcommand\fs[1]{\fontsize{#1}{\fpeval{1.2*#1}}\selectfont}
+\definecolor{ink}{HTML}{333333}
+
+\tikzset{
+  element/.style={draw=ink, line width=0.6pt, minimum width=200pt, minimum height=132pt,
+                  text width=170pt, align=center, inner sep=4pt, text=ink},
+  boundary/.style={draw=ink, line width=0.6pt},
+  rel/.style={draw=ink, line width=0.6pt, dash pattern=on 4pt off 3pt, -{Triangle[length=7pt,width=6pt]}},
+  rlabel/.style={fill=white, inner sep=1pt, align=center, text=ink, font=\fs{9.5}},
+}
+% \element{node name}{x,y of top-left}{name}{type}{description}
+\newcommand\element[5]{%
+  \node[element, anchor=north west] (#1) at (#2)
+    {{\fs{15}\bfseries #3\par}{\fs{6.5}[#4]\par}\vspace{5pt}{\fs{10}#5\par}};}
+% \boundarybox{x1}{y1}{x2}{y2}{name}{type}
+\newcommand\boundarybox[6]{%
+  \draw[boundary] (#1,#2) rectangle (#3,#4);
+  \node[anchor=south west, align=left, inner sep=6pt, text=ink] at (#1,#4)
+    {{\fs{13}\bfseries #5}\\{\fs{6.5}[#6]}};}
+
+\begin{document}
+\begin{tikzpicture}[x=1pt, y=-1pt, line join=round]
+  % boundaries
+  \boundarybox{440}{71}{2134}{697}{CyDormSystem}{Software System}
+  \boundarybox{814}{93}{2111}{461}{API Application}{Container}
+
+  % elements
+  \element{admin}{88,252}{Administrator}{Person}{}
+  \element{ui}{462,252}{UI}{Container: SPA}{User interface}
+  \element{auth}{836,252}{Auth \& RBAC Middleware}{Component}{Authenticates and authorizes users}
+  \element{reg}{1187,252}{Registration \& Resident Service}{Component}{Handles student registration}
+  \element{notif}{1538,116}{Notification Composer}{Component}{Prepares contracts and notification messages}
+  \element{repo}{1538,271}{Resident \& Doc Repository}{Component}{Manages resident records and documents}
+  \element{email}{1890,116}{Email notification service}{Component}{Sends emails via the mail provider}
+  \element{mail}{2286,116}{Mail Provider}{Software System}{External email delivery service}
+  \element{db}{1890,507}{Database}{Container}{Stores resident and application data}
+
+  % relationships (numbered steps); bent lines pass through their label, as in the original
+  \draw[rel] (288,318) -- node[rlabel] {1: Opens\\registration page\\and submits\\student details\\{\fs{6.5}[HTTPS]}} (462,318);
+  \draw[rel] (662,318) -- node[rlabel] {2: Requests\\student\\registration\\{\fs{6.5}[JSON/HTTP]}} (836,318);
+  \draw[rel] (1035,318) -- node[rlabel] {3: Forwards\\authorized request} (1187,318);
+  \draw[rel] (1386,286) -- (1462,262) -- (1538,293);
+  \node[rlabel] at (1462,262) {4: Checks whether\\student ID already\\exists};
+  \draw[rel] (1738,292) -- (1813,258) -- (1946,507);
+  \node[rlabel] at (1813,258) {5: Queries existing\\student records\\{\fs{6.5}[SQL]}};
+  \draw[rel] (1386,326) -- node[rlabel] {6: Requests\\submitted student\\documents} (1538,336);
+  \draw[rel] (1738,343) -- (1813,348) -- (1936,507);
+  \node[rlabel] at (1813,348) {7: Retrieves\\student document\\records\\{\fs{6.5}[SQL]}};
+  \draw[rel] (1386,378) -- (1462,418) -- (1538,384);
+  \node[rlabel] at (1462,418) {8: Saves validated\\student\\registration};
+  \draw[rel] (1738,396) -- (1813,438) -- (1900,507);
+  \node[rlabel] at (1813,438) {9: Updates\\application status\\to Validated\\{\fs{6.5}[SQL]}};
+  \draw[rel] (1372,251) -- (1462,183) -- (1538,182);
+  \node[rlabel] at (1462,183) {10: Requests\\contract for\\signature};
+  \draw[rel] (1738,182) -- node[rlabel] {11: Sends\\contract\\notification} (1890,182);
+  \draw[rel] (2089,182) -- node[rlabel] {12: Delivers\\contract email to\\student\\{\fs{6.5}[SMTP/API]}} (2286,182);
+
+  % caption
+  \node[anchor=south west, align=left, inner sep=0pt, text=ink] at (8,796)
+    {{\fs{14}Student Registration - Successful Registration}\\[2pt]
+     {\fs{9.5}Tuesday, November 24, 2026 at 6:27 PM Central European Standard Time}};
+  % keep the original canvas size
+  \path (0,0) rectangle (2576,805);
+\end{tikzpicture}
+\end{document}
