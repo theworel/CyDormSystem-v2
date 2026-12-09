@@ -1,0 +1,14 @@
+Interoperability (design time)
+
+- We need to be able to integrate different kinds of smart laundry machines within days of gettingtheir specification, i.e. without having to change a big part of the system.
+- the system already has a Laundry IoT adapter which can be overwritten, so we don't need a change to the architexture 
+
+O==Need to integrate a new Laundry adapter==[Laundry IoT adapter]==Overwrite the component to use the new machines' interface==>~Days of work
+
+Availability (run time)
+
+- We need the invoice generation job to run reliably once a month
+- The Invoice Generation job must have an ability to send an email to a technician to fix it if some error occurs during the job, it currently doesn't have that.
+
+O==A failure during the Invoice Generation Job==[Invoice Generator Job]==Email the technician to fix it manually==>Invoices still arrive within the month
+
