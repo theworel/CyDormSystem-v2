@@ -28,6 +28,8 @@ CyDormSystem/
 │   ├── c4-deployment-dev.drawio.tex
 │   └── c4-deployment-production.drawio.tex   # each <name>.tex -> <name>.png (+ <name>_orig.png)
 ├── 04-qualities-and-decisions/
+│   ├── quality-reqs.md
+│   ├── quality-reqs.txt
 │   └── adr/
 │       └── README.md
 └── 05-peer-review/
@@ -67,6 +69,7 @@ make clean                             # remove LaTeX intermediates in build/
 
 ## 04 — Qualities & Decisions (`04-qualities-and-decisions/`)
 
+- [Quality Requirements](./04-qualities-and-decisions/quality-reqs.md)
 - [Architecture Decision Records (ADR)](./04-qualities-and-decisions/adr/README.md)
 
 ## 05 — Peer Review (`05-peer-review/`)
