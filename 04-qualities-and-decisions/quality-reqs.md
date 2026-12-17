@@ -8,6 +8,7 @@
 `O==Need to integrate a new Laundry adapter==[Laundry IoT adapter]==Overwrite the component to use the new machines' interface==>~Days of work`
 
 - Architecture impact. Keep the existing API component design. The Laundry IoT Adapter translates between the booking service and the machine interface. Integrate the new machines inside that adapter while keeping the booking service's commands and events stable.
+  - [API Application component diagram](../03-c4-model/c4-l3-api-application.drawio.png)
 
 ## Availability (run time)
 
@@ -17,6 +18,7 @@
 `O==A failure during the Invoice Generation Job==[Invoice Generator Job]==Email the technician to fix it manually==>Invoices still arrive within the month`
 
 - Architecture impact. Extend the Background Worker component model. The Job Scheduler reports invoice job failures through the existing Email Notification Service and Mail Provider. The alert identifies the failed run and billing period. After fixing the issue, the technician reruns the same billing period through the scheduler. The Invoice Repository enforces one invoice per resident and billing period, and the job resumes pending deliveries from stored delivery state.
+  - [Background Worker component diagram](../03-c4-model/c4-l3-background-worker.drawio.png)
 
 ## Proposed additional quality requirements
 
@@ -26,6 +28,8 @@
 - Components involved include the Facility Booking View, API Application, Background Worker and shared Database.
 
 - Architecture impact. Use the existing API Application, Background Worker and shared Database for the first load test. Run the invoice job during the 100-student search test and measure the 95th-percentile time at the UI. Revisit the architecture if the shared database prevents the design from meeting the target.
+  - [C4 container diagram](../03-c4-model/c4-l2-container.drawio.png)
+  - [Study-room and gym booking dynamic diagram](../03-c4-model/dynamic-diagram/study-room-gym-booking-dynamic-diagram.drawio.png)
 
 ### Data integrity (run time)
 
@@ -33,6 +37,8 @@
 - Components involved include the Booking & Facility Service, Facility & Task Repository and Database.
 
 - Architecture impact. Keep the existing booking design. The Facility & Task Repository checks availability and creates the booking atomically in the Database. Verify with the 20-request scenario that one booking is saved and the API returns a conflict to the other students.
+  - [Study-room and gym booking dynamic diagram](../03-c4-model/dynamic-diagram/study-room-gym-booking-dynamic-diagram.drawio.png)
+  - [API Application component diagram](../03-c4-model/c4-l3-api-application.drawio.png)
 
 ### Confidentiality (run time)
 
@@ -40,6 +46,8 @@
 - Components involved include Auth & RBAC Middleware and Resident Management.
 
 - Architecture impact. Use the existing Auth & RBAC Middleware to enforce administrator-only access at the API before the Resident & Doc Repository retrieves registration documents. Verify the rule for all four roles and treat document contents and download links as protected data.
+  - [API Application component diagram](../03-c4-model/c4-l3-api-application.drawio.png)
+  - [Student registration dynamic diagram](../03-c4-model/dynamic-diagram/student-registration-dynamic-diagram.png)
 
 ### Usability (run time)
 
@@ -47,6 +55,8 @@
 - The scenario covers the maintenance request form, its validation feedback and the submission confirmation in the UI.
 
 - Architecture impact. Use the existing UI and room request API. The UI presents validation feedback and shows confirmation after the API saves the request. Validate the two-minute target through the first-time user test.
+  - [C4 container diagram](../03-c4-model/c4-l2-container.drawio.png)
+  - [API Application component diagram](../03-c4-model/c4-l3-api-application.drawio.png)
 
 ### Auditability (run time)
 
@@ -54,6 +64,7 @@
 - Components involved include Facility Booking, the Audit Logger and the Database.
 
 - Architecture impact. Extend the API component responsibilities. The Maintenance & Cleaning Service records each successful transition through the Audit Logger in the same database transaction as the status update. An administrator retrieves the history by task ID through the service. Auth & RBAC Middleware restricts this lookup to administrators.
+  - [API Application component diagram](../03-c4-model/c4-l3-api-application.drawio.png)
 
 ### Testability (design time)
 
@@ -61,3 +72,5 @@
 - The scenario covers the Billing & Payments webhook integration and its test environment.
 
 - Architecture impact. Extend the development/testing model with a CI runner that sends simulated webhook requests to the existing API handler using a test signing key and isolated test data. After signature verification, the Billing Repository records the unique provider event ID in the same database transaction as the balance credit. The tests verify valid, invalid-signature and redelivered events against the resulting balance.
+  - [Development and testing deployment diagram](../03-c4-model/c4-deployment-dev.drawio.png)
+  - [API Application component diagram](../03-c4-model/c4-l3-api-application.drawio.png)
