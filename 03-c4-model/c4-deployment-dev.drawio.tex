@@ -4,6 +4,7 @@
 \documentclass[tikz,border=10pt]{standalone}
 \usepackage[T1]{fontenc}
 \usepackage[scaled]{helvet}
+\usepackage{xfp}
 \renewcommand\familydefault{\sfdefault}
 \hyphenpenalty=10000 \exhyphenpenalty=10000
 \usetikzlibrary{arrows.meta}
@@ -53,12 +54,25 @@
   \draw[draw=c828282, {}-{Triangle[length=10pt,width=8pt]}, rounded corners=6pt] (670,397) -- (755,397) -- (755,215) -- (1230,215);
   \node[anchor=center, align=center, inner sep=1pt, text=c404040, fill=white] at (1025.9,215) {{\fs{10}\bfseries Sends notifications}\\{\fs{10} [SMTP]}};
   \draw[draw=c828282, {}-{Triangle[length=10pt,width=8pt]}] (1345,375) -- (1345,270);
-  \node[anchor=center, align=center, inner sep=1pt, text=c404040, fill=white] at (1345,322.5) {{\fs{10}\bfseries Sends invoices and reminders}\\{\fs{10} [SMTP]}};
+  \node[anchor=center, align=center, inner sep=1pt, text=c404040, fill=white] at (1345,322.5) {{\fs{10}\bfseries Sends invoices, reminders and alerts}\\{\fs{10} [SMTP]}};
   \draw[draw=c828282, {}-{Triangle[length=10pt,width=8pt]}] (520.5,485) -- (520.5,704) -- (815,704) -- (815,704.2) -- (835,704.2);
   \node[anchor=center, align=center, inner sep=1pt, text=c404040, fill=white] at (627.1,704) {{\fs{10}\bfseries Creates test payments}\\{\fs{10} [HTTPS]}};
   \draw[draw=c828282, {}-{Triangle[length=10pt,width=8pt]}] (835,655.8) -- (590,655.8) -- (590,656) -- (589.5,656) -- (589.5,485);
   \node[anchor=center, align=center, inner sep=1pt, text=c404040, fill=white] at (672.5,655.8) {{\fs{10}\bfseries Confirms payment (webhook)}\\{\fs{10} [HTTPS]}};
   \draw[draw=c828282, {}-{Triangle[length=10pt,width=8pt]}, rounded corners=6pt] (1345,485) -- (1345,680) -- (1065,680);
   \node[anchor=center, align=center, inner sep=1pt, text=c404040, fill=white] at (1274,680) {{\fs{10}\bfseries Creates payment links}\\{\fs{10} [HTTPS]}};
+  \path[draw=c888888, fill=cFAFAFA, rounded corners=4pt] (0,780) rectangle (1520,980);
+  \node[anchor=north west, align=left, inner sep=0pt, text=c333333, text width=300pt] at (12,786) {\fs{13}{\fs{13}\bfseries CI Runner}\par\fs{11}{\fs{11} [Deployment Node: Automated Testing]}\par};
+  \path[draw=c736782, fill=c8C8496, rounded corners=11pt] (90,840) rectangle (370,950);
+  \node[anchor=center, align=center, inner sep=0pt, text=white, text width=258pt] at (230,895) {\fs{15}{\fs{15}\bfseries Payment Webhook Tests}\par\fs{11}{\fs{11} [Test Suite]}\par\fs{11}\strut\par\fs{11}{\fs{11}\color{cE6E6E6} Uses a test signing key and checks the balance after valid, invalid and redelivered events.}\par};
+  \path[draw=c0E7DAD, fill=c23A2D9, rounded corners=11pt] (640,840) rectangle (880,950);
+  \node[anchor=center, align=center, inner sep=0pt, text=white, text width=218pt] at (760,895) {\fs{15}{\fs{15}\bfseries API Application}\par\fs{11}{\fs{11} [Container Instance]}\par\fs{11}\strut\par\fs{11}{\fs{11}\color{cE6E6E6} Runs the webhook handler with test signing configuration.}\par};
+  \path[draw=c0E7DAD, fill=c23A2D9] (1150,850) -- (1150,935) arc[start angle=180, end angle=360, x radius=115, y radius=-12] -- (1380,850) arc[start angle=0, end angle=180, x radius=115, y radius=-12] -- cycle;
+  \path[draw=c0E7DAD, fill=none] (1150,850) arc[start angle=180, end angle=360, x radius=115, y radius=-12];
+  \node[anchor=center, align=center, inner sep=0pt, text=white, text width=208pt] at (1265,900) {\fs{15}{\fs{15}\bfseries Database}\par\fs{11}{\fs{11} [Container Instance]}\par\fs{11}\strut\par\fs{11}{\fs{11}\color{cE6E6E6} Holds isolated test balances and processed event IDs.}\par};
+  \draw[draw=c828282, {}-{Triangle[length=10pt,width=8pt]}] (370,895) -- (640,895);
+  \node[anchor=center, align=center, inner sep=1pt, text=c404040, fill=white] at (505,895) {{\fs{10}\bfseries Posts simulated webhooks}\\{\fs{10} [JSON/HTTP]}};
+  \draw[draw=c828282, {}-{Triangle[length=10pt,width=8pt]}] (880,895) -- (1150,895);
+  \node[anchor=center, align=center, inner sep=1pt, text=c404040, fill=white] at (1015,895) {{\fs{10}\bfseries Reads and writes test data}\\{\fs{10} [SQL]}};
 \end{tikzpicture}
 \end{document}

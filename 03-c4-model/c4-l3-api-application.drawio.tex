@@ -4,6 +4,7 @@
 \documentclass[tikz,border=10pt]{standalone}
 \usepackage[T1]{fontenc}
 \usepackage[scaled]{helvet}
+\usepackage{xfp}
 \renewcommand\familydefault{\sfdefault}
 \hyphenpenalty=10000 \exhyphenpenalty=10000
 \usetikzlibrary{arrows.meta}
@@ -25,7 +26,7 @@
   \draw[draw=black, {}-{Triangle[length=9pt,width=7pt]}] (1000,820) -- (1000,840) -- (520,840) -- (520,870);
   \draw[draw=black, {}-{Triangle[length=9pt,width=7pt]}] (1000,800) -- (1000,860) -- (1160,860) -- (1160,880);
   \path[draw=c2086C9, fill=c63BEF2, rounded corners=7.2pt] (880,680) rectangle (1120,800);
-  \node[anchor=center, align=center, inner sep=0pt, text=white, text width=242pt] at (1000,740) {\fs{16}{\fs{16}\bfseries Auth \& RBAC Middleware}\par\fs{11}{\fs{11} [Component : Security]}\par\fs{11}\strut\par\fs{11}{\fs{11} Authentificates sessions and enforces role access for Student, Admin, Housekeeper and Technician.}\par};
+  \node[anchor=center, align=center, inner sep=0pt, text=white, text width=220pt] at (1000,740) {\fs{16}{\fs{16}\bfseries Auth \& RBAC Middleware}\par\fs{11}{\fs{11} [Component : Security]}\par\fs{11}\strut\par\fs{11}{\fs{11} Authenticates sessions and enforces roles. Restricts registration documents and maintenance history to administrators.}\par};
   \path[draw=c2086C9, fill=c63BEF2, rounded corners=7.2pt] (400,880) rectangle (640,1000);
   \node[anchor=center, align=center, inner sep=0pt, text=white, text width=242pt] at (520,940) {\fs{16}{\fs{16}\bfseries Registration \& Resident Service}\par\fs{11}{\fs{11} [Component: Service]}\par\fs{11}\strut\par\fs{11}{\fs{11} Validates student details, checks duplicates IDs, verifies documents, approves applications and provides resident and room price data.}\par};
   \draw[draw=black, {}-{Triangle[length=9pt,width=7pt]}] (1160,1000) -- (1160,1020) -- (1160.2,1020) -- (1160.2,1080);
@@ -41,17 +42,17 @@
   \path[draw=c2086C9, fill=c63BEF2, rounded corners=7.2pt] (720,880) rectangle (960,1000);
   \node[anchor=center, align=center, inner sep=0pt, text=white, text width=242pt] at (840,940) {\fs{16}{\fs{16}\bfseries Booking \& Facility Service}\par\fs{11}{\fs{11} [Component: Service]}\par\fs{11}\strut\par\fs{11}{\fs{11} Filters free machines, rooms and gym ; checks slot overlaps, saves/cancels bookings, asks billing to charge laundry and updates machine status.}\par};
   \path[draw=c2086C9, fill=c63BEF2, rounded corners=7.2pt] (1040,1080) rectangle (1280,1200);
-  \node[anchor=center, align=center, inner sep=0pt, text=white, text width=242pt] at (1160,1140) {\fs{16}{\fs{16}\bfseries Audit Logger}\par\fs{11}{\fs{11} [Component : Logging Service]}\par\fs{11}\strut\par\fs{11}{\fs{11} Records bookings, maintenance transitions, complaints, alerts and security events to the audit trail.}\par};
+  \node[anchor=center, align=center, inner sep=0pt, text=white, text width=220pt] at (1160,1140) {\fs{16}{\fs{16}\bfseries Audit Logger}\par\fs{11}{\fs{11} [Component : Logging Service]}\par\fs{11}\strut\par\fs{11}{\fs{11} Records bookings, complaints, alerts and security events. Stores and reads maintenance history with task ID, staff account, previous and new status, and timestamp.}\par};
   \draw[draw=black, {}-{Triangle[length=9pt,width=7pt]}] (840,1200) -- (840,1280);
   \draw[draw=black, {}-{Triangle[length=9pt,width=7pt]}] (960,1140) -- (1040,1140);
   \path[draw=c2086C9, fill=c63BEF2, rounded corners=7.2pt] (720,1080) rectangle (960,1200);
-  \node[anchor=center, align=center, inner sep=0pt, text=white, text width=242pt] at (840,1140) {\fs{16}{\fs{16}\bfseries Maintenance \& Cleaning Service}\par\fs{11}{\fs{11} [Component: Service]}\par\fs{11}\strut\par\fs{11}{\fs{11} Displays role-filtered tasks to Housekeeper/Technician, validates status transitions \& room readiness.}\par};
+  \node[anchor=center, align=center, inner sep=0pt, text=white, text width=220pt] at (840,1140) {\fs{16}{\fs{16}\bfseries Maintenance \& Cleaning Service}\par\fs{11}{\fs{11} [Component: Service]}\par\fs{11}\strut\par\fs{11}{\fs{11} Lists staff tasks, validates status and room readiness, and retrieves audit history by task ID for administrators.}\par};
   \path[draw=c2086C9, fill=c63BEF2, rounded corners=7.2pt] (1360,1080) rectangle (1600,1200);
   \node[anchor=center, align=center, inner sep=0pt, text=white, text width=242pt] at (1480,1140) {\fs{16}{\fs{16}\bfseries Notification Composer}\par\fs{11}{\fs{11} [Component : Service]}\par\fs{11}\strut\par\fs{11}{\fs{11} Composes contracts, missing-doc request, booking confirmations, and task completion alerts.}\par};
   \path[draw=c2086C9, fill=c63BEF2, rounded corners=7.2pt] (720,1280) rectangle (960,1400);
   \node[anchor=center, align=center, inner sep=0pt, text=white, text width=242pt] at (840,1340) {\fs{16}{\fs{16}\bfseries Facility \& Task Repository}\par\fs{11}{\fs{11} [Component: Data access]}\par\fs{11}\strut\par\fs{11}{\fs{11} Reads/writes machines, study rooms, bookings, and cleaning/maintenance tasks.}\par};
   \path[draw=c2086C9, fill=c63BEF2, rounded corners=7.2pt] (1040,1280) rectangle (1280,1400);
-  \node[anchor=center, align=center, inner sep=0pt, text=white, text width=242pt] at (1160,1340) {\fs{16}{\fs{16}\bfseries Billing Repository}\par\fs{11}{\fs{11} [Component : Data access]}\par\fs{11}\strut\par\fs{11}{\fs{11} Reads/writes billing configuration, virtual balances, receipts and invoice records.}\par};
+  \node[anchor=center, align=center, inner sep=0pt, text=white, text width=220pt] at (1160,1340) {\fs{16}{\fs{16}\bfseries Billing Repository}\par\fs{11}{\fs{11} [Component : Data access]}\par\fs{11}\strut\par\fs{11}{\fs{11} Stores billing settings, balances, receipts and invoices. Records unique webhook event IDs atomically with balance credits.}\par};
   \path[draw=c2086C9, fill=c63BEF2, rounded corners=7.2pt] (720,1480) rectangle (960,1600);
   \node[anchor=center, align=center, inner sep=0pt, text=white, text width=242pt] at (840,1540) {\fs{16}{\fs{16}\bfseries Laundry IoT Adapter}\par\fs{11}{\fs{11} [Component: MQTT client]}\par\fs{11}\strut\par\fs{11}{\fs{11} Send unlock/lock commands and receives cycle completion/fault events from laundry machines.}\par};
   \draw[draw=black, {}-{Triangle[length=9pt,width=7pt]}] (1000,800) -- (1000,860) -- (840,860) -- (840,880);
@@ -98,7 +99,7 @@
   \node[anchor=center, align=center, inner sep=0pt, text width=142pt] at (885,1612) {\fs{11}{\fs{11} lock and unlock}\par};
   \node[anchor=center, align=center, inner sep=0pt, text width=142pt] at (1519,1613) {\fs{11}{\fs{11} sends emails}\par};
   \node[anchor=center, align=center, inner sep=0pt, text width=149pt] at (1193.5,1013) {\fs{11}{\fs{11} registering}\par};
-  \node[anchor=center, align=center, inner sep=0pt, text width=149pt] at (990.5,1129) {\fs{11}{\fs{11} registering}\par};
+  \node[anchor=center, align=center, inner sep=0pt, text width=58pt] at (990,1120) {\fs{9}{\fs{9} Logs changes}\\{\fs{9} Reads history}\par};
   \draw[draw=black, {}-{Triangle[length=9pt,width=7pt]}] (1280,1120) -- (1320,1120) -- (1320,1840) -- (690,1840) -- (690,1750) -- (640,1750);
   \draw[draw=black, {}-{Triangle[length=9pt,width=7pt]}] (1040,970) -- (1020,970) -- (1020,1540) -- (1040,1540);
 \end{tikzpicture}
